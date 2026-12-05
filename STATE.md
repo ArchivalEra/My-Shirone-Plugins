@@ -1,7 +1,7 @@
 # STATE · My-Shirone-Plugins
 
 > 插件生态 [[plugins]] 个插件（[[plugins_with_tests]] 个含测试，缺口：[[plugins_without_tests]]），共 [[test_files]] 个测试文件。
-> 规则见 [`PRINCIPLES.md`](PRINCIPLES.md)；插件索引见 [`README.md`](README.md)；迭代日志见 [`maintaince.md`](maintaince.md)。
+> 规则见 [`PRINCIPLES.md`](PRINCIPLES.md)；插件索引见 [`README.md`](README.md)；历史演进见 [`HISTORY/`](HISTORY/)。
 
 <!-- AUTO:FACTS -->
 > This block is rendered by `zreflect/facts.py --render-doc` from `FACTS.json`; **do not edit by hand** (pre-commit recomputes and `git add`s it).
