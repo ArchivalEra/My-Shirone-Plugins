@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 
 import {
 	DEFAULT_ENGINE_TIMEOUT_MS,
+	getDefaultPlayerLabels,
 	normalizeEngineUrl,
+	PLAYER_LABEL_KEYS,
 	resolvePlayerConfig,
 } from "../dist/index.js";
 
@@ -144,4 +146,16 @@ test("normalizeEngineUrl keeps only what a dynamic import can resolve anywhere",
 	assert.equal(normalizeEngineUrl(""), null);
 	assert.equal(normalizeEngineUrl(undefined), null);
 	assert.equal(normalizeEngineUrl(42), null);
+});
+
+test("getDefaultPlayerLabels provides complete localized label sets", () => {
+	const zh = getDefaultPlayerLabels("zh_CN");
+	const en = getDefaultPlayerLabels("en");
+	for (const key of PLAYER_LABEL_KEYS) {
+		assert.equal(typeof zh[key], "string");
+		assert.ok(zh[key].length > 0, `zh_CN missing ${key}`);
+		assert.equal(typeof en[key], "string");
+		assert.ok(en[key].length > 0, `en missing ${key}`);
+	}
+	assert.equal(resolvePlayerConfig({ labels: zh }).enabled, true);
 });

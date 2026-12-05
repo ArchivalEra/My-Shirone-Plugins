@@ -21,10 +21,6 @@ cd "$REPO"
 # 仓根载体不进夹具）。加载走可拔插件 einfacht-env.sh：它先找 reflect-hooks/
 # 再找仓根，都没有就什么也不做（回落默认名）。
 if [ -f zreflect/facts.py ]; then
-  [ -f reflect-hooks/einfacht-env.sh ] && . reflect-hooks/einfacht-env.sh
-  # pre-push **不自动改文件、不动历史**（上游纪律）：--check 校验全部机器块
-  # 文档（新版覆盖 STATE.md + PRINCIPLES.md；不用原则文档的仓设
-  # REFLECT_NO_PRINCIPLES=1 opt-out），块不新鲜就拒推，强制先提交再推。
   python3 zreflect/facts.py --check || exit 1
   python3 zreflect/registry.py --run commit || exit 1
 fi

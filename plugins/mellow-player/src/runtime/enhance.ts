@@ -261,6 +261,10 @@ async function mountTarget(
 	host.className = SURFACE_CLASS;
 	target.figure.insertBefore(host, target.video);
 	target.video.hidden = true;
+	(target.video as { style?: { setProperty?: (k: string, v: string) => void } }).style?.setProperty?.(
+		"display",
+		"none",
+	);
 
 	const base =
 		choice.engine === "mellow" && config.engineUrl
@@ -315,6 +319,9 @@ async function mountTarget(
 		}
 		host.remove();
 		target.video.hidden = false;
+		(target.video as { style?: { removeProperty?: (k: string) => void } }).style?.removeProperty?.(
+			"display",
+		);
 	}
 }
 

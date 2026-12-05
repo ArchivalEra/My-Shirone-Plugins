@@ -297,3 +297,5 @@ function formatJson(value: unknown, depth: number, column: number): string {
 export function serializeInventory(inventory: RepoInventory): string {
 	return `${formatJson(inventory, 0, 0)}\n`;
 }
+
+export * from "./projects.js";

@@ -55,10 +55,10 @@ jobs:
           : > results.tsv
           record() { printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> results.tsv; }
 
-          bash -c 'set -a; . ./Einfacht.env; set +a; python3 zreflect/registry.py --run commit' > /tmp/gates.log 2>&1
+          python3 zreflect/registry.py --run commit > /tmp/gates.log 2>&1
           gates=$?; record 'zreflect-commit-gates' 'registry.py --run commit' "$gates"
 
-          bash -c 'set -a; . ./Einfacht.env; set +a; python3 zreflect/harness.py' > /tmp/harness.log 2>&1
+          python3 zreflect/harness.py > /tmp/harness.log 2>&1
           harness=$?; record 'harness-selftest' 'zreflect/harness.py' "$harness"
 
           find plugins -name '*.test.mjs' -not -path '*/node_modules/*' | sort > /tmp/tests.txt

@@ -10,6 +10,7 @@ import {
 
 function makeVideo({ src = "/videos/movie.mkv", title = "Clip", preload }) {
 	const attributes = new Map();
+	const styles = new Map();
 	if (src !== null) attributes.set("src", src);
 	if (title !== null) attributes.set("aria-label", title);
 	if (preload !== undefined) attributes.set("preload", preload);
@@ -17,6 +18,17 @@ function makeVideo({ src = "/videos/movie.mkv", title = "Clip", preload }) {
 		hidden: false,
 		removedSrc: 0,
 		attributes,
+		style: {
+			setProperty(name, value) {
+				styles.set(name, value);
+			},
+			removeProperty(name) {
+				styles.delete(name);
+			},
+			getPropertyValue(name) {
+				return styles.get(name) ?? "";
+			},
+		},
 		getAttribute(name) {
 			return attributes.has(name) ? attributes.get(name) : null;
 		},
@@ -153,6 +165,7 @@ test("a Matroska source is handed to the Mellow engine, and the element is silen
 	// reads the same bytes over its own scheduler.
 	assert.equal(figure.dataset.mpEnhanced, "true");
 	assert.equal(video.hidden, true);
+	assert.equal(video.style.getPropertyValue("display"), "none");
 	assert.equal(video.removedSrc, 1);
 	assert.equal(figure.inserted.className, "mp-host");
 });

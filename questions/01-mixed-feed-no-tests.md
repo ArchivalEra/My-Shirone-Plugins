@@ -9,8 +9,6 @@
 「它坏了没人知道」，而 CI 跑的是 `plugins/*/tests/*.test.mjs`，没有测试文件的插件
 在 CI 里是**静默通过**的（0 个测试也算绿）。
 
-**Settling:** 不存在 —— 本工单的第一交付物是一套能跑的测试文件。
-判据：`ls -d plugins/*/tests 2>/dev/null | wc -l` 的结果从 9 变成 10，
-且 `find plugins -name '*.test.mjs' -not -path '*/node_modules/*' | wc -l` 大于 27。
+**Settling:** `python3 -c "import glob,os,subprocess,sys;t=glob.glob('plugins/*/tests');f=glob.glob('plugins/*/tests/*.test.mjs');r=subprocess.run(['node','--test',*f]);sys.exit(0 if len(t)==10 and len(f)>=28 and r.returncode==0 else 1)"` -- rc=0 => all 10 plugins have runnable tests (`>=28` files) and pass; rc!=0 => test coverage gap or failure
 
-**Status:** ready-for-agent
+**Status:** resolved

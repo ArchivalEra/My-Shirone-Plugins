@@ -1,0 +1,41 @@
+{
+  "approver_pub": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAvf9ckQEI6CkK30ookgtqjT6I3H0PXzo6ov25212pyDQ=\n-----END PUBLIC KEY-----\n",
+  "knobs_sha256": "2ea46b482b1c02e318b16690028eb2c9b807ea0918686a694f890f293f3b7f63",
+  "local_scripts": {
+    "reflect-local/hook.py": "133ef51078819b0c09e9da75d2630a389b991b465991380dfb748a58318fbeea",
+    "reflect-local/measure_plugins.py": "d90604f1bced8a6d00751692d3de878276716dd4b065faa8eee215a12dc11cbd"
+  },
+  "lock_core": true,
+  "off_gates": [
+    "check_ab.py",
+    "check_invariants.py",
+    "check_locks.py",
+    "check_pins.py",
+    "check_world.py",
+    "doctor.py"
+  ],
+  "policy_files": {
+    "secrets.json": "da095b78251bf48859029254b13d6fde337d6c22cb36d8197891da2dd97e2006"
+  },
+  "principles": {
+    "no_principles": false,
+    "principles_md_sha256": "ae3fd1024b23681e850d40f51ec629a817ef22deb096b94a509af87f4835e9df"
+  },
+  "questions": {
+    "questions/01-mixed-feed-no-tests.md": {
+      "body_sha256": "3d83f5d9156b2aabcc341598dcd341607c29a9755195b5b2c08c57dcf7c5d3c6",
+      "settling": "`python3 -c \"import glob,os,subprocess,sys;t=glob.glob('plugins/*/tests');f=glob.glob('plugins/*/tests/*.test.mjs');r=subprocess.run(['node','--test',*f]);sys.exit(0 if len(t)==10 and len(f)>=28 and r.returncode==0 else 1)\"` -- rc=0 => all 10 plugins have runnable tests (`>=28` files) and pass; rc!=0 => test coverage gap or failure",
+      "sha256": "fb5068d6954250b0ca16844e719a0f0ff1e874eaab1802bb00aa55c61def4c8a",
+      "status": "resolved"
+    }
+  },
+  "questions_dir": "questions",
+  "repo": "ArchivalEra/My-Shirone-Plugins",
+  "revoked_ids": [],
+  "schema": 2,
+  "suite_seq": 33,
+  "suite_tree_sha256": "216cd38715abded2f2b587200260b24aa2090c2f5fffdcbeda8bd2e4a52dd934",
+  "upstream_ref": "refs/heads/main",
+  "upstream_repo": "ArchivalEra/Einfacht",
+  "upstream_workflow": "ArchivalEra/Einfacht/.github/workflows/attest-suite.yml"
+}

@@ -4,4 +4,4 @@ node_modules/
 *.log
 dist/
 .wrangler/
-zreflect/__pycache__/
+__pycache__/

@@ -11,6 +11,65 @@ import {
 	type PlayerTicketConfig,
 } from "./protocol/types.js";
 
+export const DEFAULT_PLAYER_LABELS_EN: Readonly<PlayerLabels> = {
+	play: "Play",
+	pause: "Pause",
+	mute: "Mute",
+	unmute: "Unmute",
+	seek: "Seek",
+	volume: "Volume",
+	rate: "Speed",
+	fullscreen: "Fullscreen",
+	exitFullscreen: "Exit fullscreen",
+	loading: "Loading",
+	error: "Playback failed",
+	diagnostics: "Diagnostics",
+	engine: "Engine",
+	engineNative: "Native",
+	engineMellow: "Mellow",
+	requests: "Requests",
+	transferred: "Transferred",
+	hardware: "Hardware decode",
+	hardwareEnabled: "Yes",
+	hardwareDisabled: "No",
+	startup: "Startup",
+	seekLatency: "Seek latency",
+};
+
+export const DEFAULT_PLAYER_LABELS_ZH_CN: Readonly<PlayerLabels> = {
+	play: "播放",
+	pause: "暂停",
+	mute: "静音",
+	unmute: "取消静音",
+	seek: "进度",
+	volume: "音量",
+	rate: "倍速",
+	fullscreen: "全屏",
+	exitFullscreen: "退出全屏",
+	loading: "加载中",
+	error: "播放失败",
+	diagnostics: "传输诊断",
+	engine: "内核",
+	engineNative: "原生",
+	engineMellow: "Mellow",
+	requests: "请求数",
+	transferred: "已传输",
+	hardware: "硬件解码",
+	hardwareEnabled: "已启用",
+	hardwareDisabled: "未启用",
+	startup: "首帧耗时",
+	seekLatency: "跳转延迟",
+};
+
+/** Self-contained default label sets for host sites without custom theme i18n keys. */
+export function getDefaultPlayerLabels(lang = "en"): PlayerLabels {
+	const normalized = lang.trim().toLowerCase();
+	if (normalized.startsWith("zh")) {
+		return { ...DEFAULT_PLAYER_LABELS_ZH_CN };
+	}
+	return { ...DEFAULT_PLAYER_LABELS_EN };
+}
+
 const ENGINE_PREFERENCES = new Set(["auto", "native", "mellow"]);
 
 function normalizeEngine(value: PlayerOptionsInput["engine"]) {
