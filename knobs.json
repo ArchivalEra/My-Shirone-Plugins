@@ -8,7 +8,7 @@
   "REFLECT_MEASURE_MODULE": "measure_plugins",
   "REFLECT_OFF_GATES": "check_ab.py,check_invariants.py,check_locks.py,check_pins.py,check_world.py,doctor.py",
   "REFLECT_QUESTIONS": "questions",
-  "REFLECT_READMES": "README.md",
+  "REFLECT_READMES": "README.md,README.zh-CN.md",
   "REFLECT_REPLAY_TIMEOUT": "60",
   "REFLECT_RETIRED": "maintaince.md",
   "REFLECT_SECRETS": "secrets.json"
